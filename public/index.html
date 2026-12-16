@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="tikho-version" content="1.0 · 2026-12-16 · be20f94 · Web">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tikho</title>
+  <script src="/frag.js"></script>
+  <link rel="icon" href="/brand/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="/app/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/brand/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Tikho">
+  <meta name="application-name" content="Tikho">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <noscript><div class="noscript"><h1>Tikho needs JavaScript</h1><p>Tikho encrypts every message in your browser, and that takes JavaScript. In Tor Browser, set the security level to “Standard” or “Safer”: click the shield icon next to the address bar, then reload this page.</p></div></noscript>
+  <!-- Chat-Liste mit verschlüsseltem Tresor (home.js) -->
+  <main id="home" class="start home" hidden>
+    <div class="start-card">
+      <header class="appbar" id="h-appbar">
+        <button class="btn icon-btn appbar-btn" id="h-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+        <div class="brand">
+          <img src="/brand/mark.svg" alt="" class="mark" width="40" height="36">
+          <div>
+            <div class="wordmark">TIKHO</div>
+          </div>
+        </div>
+        <div class="appbar-title" id="h-appbar-title" aria-hidden="true"></div>
+        <div class="appbar-actions" id="h-appbar-actions" hidden>
+          <button class="btn icon-btn appbar-btn" id="h-settings-btn" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+          <button class="btn icon-btn appbar-btn" id="h-lock-btn" type="button" aria-label="Lock" title="Lock: erases keys from memory"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7zm2 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></button>
+          <span class="appbar-gap"></span>
+          <button class="btn icon-btn appbar-btn" id="h-code-btn" type="button" hidden aria-label="Show my code" title="Show my code"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2.5v2.5h-2.5zM20.5 14.5v.01M14.5 20.5h.01M18 20.5h2.5V18"/></svg></button>
+          <button class="btn icon-btn appbar-btn" id="h-scan-btn" type="button" aria-label="Scan a code" title="Scan a code"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/><path d="M7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM7.5 13.5h3v3h-3zM13.5 13.5h3v3h-3z"/></svg></button>
+          <button class="btn icon-btn appbar-btn add" id="h-add-btn" type="button" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button>
+        </div>
+      </header>
+      <!-- Start- und Sperrbildschirm auf dem Handy: Marke gross in der Mitte, wie beim Start einer App -->
+      <div class="hero-brand" aria-hidden="true">
+        <img src="/brand/mark.svg" alt="" width="64" height="58">
+        <div class="wordmark">TIKHO</div>
+      </div>
+
+      <section class="hv" id="h-tour" hidden aria-label="Welcome to Tikho">
+        <button class="btn ghost tour-skip" id="h-tour-skip" type="button">Skip</button>
+        <h1 class="sr-label">Welcome to Tikho</h1>
+        <div class="tour-track" id="h-tour-track">
+          <div class="tour-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="tour-ic"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M3 3l18 18"/></svg></div>
+            <h2>No phone number</h2>
+            <p>Nobody needs your number or e-mail. You add a person with a QR code that works once.</p>
+          </div>
+          <div class="tour-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="tour-ic"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div>
+            <h2>Only the people in the chat can read it</h2>
+            <p>Each message is encrypted on your device before it leaves. Our server only passes sealed messages along.</p>
+          </div>
+          <div class="tour-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="tour-ic"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19.5 5.5v5.2c0 4.6-3.1 8.4-7.5 10.3-4.4-1.9-7.5-5.7-7.5-10.3V5.5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+            <h2>Check who you talk to</h2>
+            <p>Compare the safety code with your contact. If it matches on both devices, nobody sits in between.</p>
+          </div>
+          <div class="tour-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="tour-ic"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+            <h2>Locked on this device</h2>
+            <p>Your chats stay on this device, locked with Face ID or a passphrase. Messages can delete themselves.</p>
+          </div>
+        </div>
+        <p class="sr-label" id="h-tour-pos" aria-live="polite"></p>
+        <div class="tour-dots" id="h-tour-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-tour-next" type="button">Next</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-erase-wait" hidden>
+        <h1>Clearing this device</h1>
+        <p class="lead">Tikho could not finish yet. Close all other Tikho windows and tabs, then try again.</p>
+        <div class="hv-actions"><button class="btn primary wide" id="h-erase-retry" type="button">Try again</button></div>
+      </section>
+
+      <section class="hv" id="h-welcome" hidden>
+        <h1>Encrypted messaging. No account.</h1>
+        <p class="lead">Keep your chats on this device, locked with a passphrase or Face ID. Or open a quick room that saves nothing on this device.</p>
+        <ul class="facts">
+          <li><svg class="fi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Chat list</span> saved encrypted on this device only</li>
+          <li><svg class="fi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg><span>Face ID</span> or passphrase to unlock</li>
+          <li><svg class="fi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Messages</span> kept only on your device, encrypted, as long as you choose. For an offline contact, held encrypted up to 30 days</li>
+          <li><svg class="fi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 13-6.2M16 16l5 5M21 16l-5 5"/></svg><span>No account</span> no phone number, no e-mail</li>
+        </ul>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-setup" type="button">Set up Tikho on this device</button>
+          <button class="btn wide h-quick" type="button">Quick room – nothing saved</button>
+          <button class="btn wide ghost" id="h-link-start" type="button">Link to my other device</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-welcome-invite" hidden>
+        <h1>You have been invited.</h1>
+        <p class="lead">Save this chat on your device to come back to it, or join once without saving anything.</p>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-setup-invite" type="button">Set up Tikho and save chat</button>
+          <button class="btn wide h-quick" type="button">Join once – nothing saved</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-link-in" hidden>
+        <h1>Link this device</h1>
+        <p class="lead">On your other device, open Tikho › Settings › <strong>Link a new device</strong>. Then copy its link here, or scan its QR code.</p>
+        <form id="h-link-in-form" autocomplete="off" novalidate>
+          <label class="field"><span class="label">Link from your other device</span>
+            <input id="h-link-input" spellcheck="false" autocomplete="off" placeholder="https://…/app/#link.…"></label>
+          <button class="btn primary wide" type="submit">Continue</button>
+        </form>
+        <button class="btn wide" id="h-link-scan" type="button" hidden>Scan QR code with the camera</button>
+        <p class="hint" id="h-link-noscan" hidden>This browser cannot use the camera to scan. Copy the link on the other device and paste it above.</p>
+        <video id="h-link-video" class="scan-video" playsinline muted hidden></video>
+        <button class="btn wide ghost" id="h-link-in-back" type="button">Back</button>
+      </section>
+
+      <section class="hv" id="h-link-run" hidden>
+        <h1 id="h-link-run-title">Linking …</h1>
+        <div class="link-viz" id="h-link-run-viz" data-s="wait" aria-hidden="true">
+          <figure class="lv-dev lv-a"><svg viewBox="0 0 40 64"><rect x="2" y="2" width="36" height="60" rx="8"/><path class="lv-notch" d="M15 8h10"/></svg><figcaption>Other device</figcaption></figure>
+          <div class="lv-wire"><span class="lv-line"></span><i></i><i></i><i></i></div>
+          <figure class="lv-dev lv-b"><svg viewBox="0 0 40 64"><rect x="2" y="2" width="36" height="60" rx="8"/><path class="lv-notch" d="M15 8h10"/><path class="lv-check" d="M12 33l6 6 11-13"/></svg><figcaption>This device</figcaption></figure>
+        </div>
+        <p class="lead" id="h-link-run-text">Connecting to your other device …</p>
+        <div class="link-prog" id="h-link-run-prog" hidden><i></i></div>
+        <ol class="link-items" id="h-link-run-items"></ol>
+        <div class="link-code" id="h-link-run-code" hidden></div>
+        <div id="h-link-offer" hidden>
+          <ul class="dev-list" id="h-link-offer-list"></ul>
+          <button class="btn primary wide" id="h-link-accept" type="button">Yes, this is my device: add the chats</button>
+        </div>
+        <button class="btn wide ghost" id="h-link-run-cancel" type="button">Cancel</button>
+      </section>
+
+      <section class="hv" id="h-link-pass" hidden>
+        <h1>Almost done</h1>
+        <p class="lead">Enter the passphrase you use on your other device. It protects your chats on this device too.</p>
+        <form id="h-link-pass-form" autocomplete="off" novalidate>
+          <input class="sr-label" type="text" name="username" autocomplete="username" value="CIPHER vault" tabindex="-1" aria-hidden="true" readonly>
+          <label class="field"><span class="label">Passphrase</span>
+            <input id="h-link-pass-in" type="password" maxlength="256" autocomplete="current-password" enterkeyhint="go"></label>
+          <div class="hv-actions">
+            <button class="btn primary wide" id="h-link-pass-btn" type="submit">Continue</button>
+            <button class="btn wide ghost" id="h-link-pass-new" type="button">Use a new passphrase instead</button>
+            <button class="btn wide ghost" id="h-link-pass-cancel" type="button">Cancel linking</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="hv" id="h-reauth" hidden>
+        <h1 id="h-reauth-title">Confirm it is you</h1>
+        <p class="lead" id="h-reauth-lead">Enter your passphrase to continue.</p>
+        <form id="h-reauth-form" autocomplete="off" novalidate>
+          <label class="field"><span class="label">Passphrase</span>
+            <input id="h-reauth-in" name="tikho-confirm-in" type="password" maxlength="256" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+          <div class="hv-actions">
+            <button class="btn primary wide" id="h-reauth-btn" type="submit">Continue</button>
+            <button class="btn wide ghost" id="h-reauth-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="hv" id="h-link-out" hidden>
+        <h1 id="h-link-out-title">Link a new device</h1>
+        <div class="link-viz" id="h-link-out-viz" data-s="wait" aria-hidden="true">
+          <figure class="lv-dev lv-a"><svg viewBox="0 0 40 64"><rect x="2" y="2" width="36" height="60" rx="8"/><path class="lv-notch" d="M15 8h10"/></svg><figcaption>This device</figcaption></figure>
+          <div class="lv-wire"><span class="lv-line"></span><i></i><i></i><i></i></div>
+          <figure class="lv-dev lv-b"><svg viewBox="0 0 40 64"><rect x="2" y="2" width="36" height="60" rx="8"/><path class="lv-notch" d="M15 8h10"/><path class="lv-check" d="M12 33l6 6 11-13"/></svg><figcaption>New device</figcaption></figure>
+        </div>
+        <p class="lead" id="h-link-out-text">Preparing a one-time link …</p>
+        <div class="link-prog" id="h-link-out-prog" hidden><i></i></div>
+        <ol class="link-items" id="h-link-out-items"></ol>
+        <canvas id="h-link-qr" class="link-qr" width="320" height="320" hidden aria-label="QR code for linking a device"></canvas>
+        <code id="h-link-out-link" class="qr-link-text" hidden></code>
+        <button class="btn wide" id="h-link-copy" type="button" hidden>Copy link</button>
+        <form id="h-link-code-form" autocomplete="off" novalidate hidden>
+          <label class="field"><span class="label">Code shown on the new device</span>
+            <input id="h-link-code" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="123 456"></label>
+          <button class="btn primary wide" type="submit">Link this device</button>
+        </form>
+        <button class="btn wide ghost" id="h-link-out-cancel" type="button">Cancel</button>
+      </section>
+
+      <section class="hv" id="h-create" hidden>
+        <h1>Set up Tikho</h1>
+        <p class="lead" id="h-link-lead" hidden>Your name and chats come from your other device. Choose a passphrase for this device.</p>
+        <p class="lead">Your chats are encrypted with this passphrase. There is no reset: without it, the chats on this device cannot be opened.</p>
+        <p class="hint tor-hint" id="h-tor-hint" hidden>Tor Browser deletes all website data when you close it, and with it the chats saved here. For a lasting chat list, use Tikho on your phone and link this browser as a second device, or use a Quick room.</p>
+        <form id="h-create-form" autocomplete="off" novalidate>
+          <input class="sr-label" type="text" name="username" autocomplete="username" value="CIPHER vault" tabindex="-1" aria-hidden="true" readonly>
+          <label class="field" id="h-nick-row"><span class="label">Your name <em>shown to the people you chat with</em></span>
+            <input id="h-nick" maxlength="32" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></label>
+          <label class="field"><span class="label">Passphrase <em>10+ characters, a few random words</em></span>
+            <input id="h-pass1" type="password" maxlength="256" autocomplete="new-password"></label>
+          <label class="field"><span class="label">Repeat passphrase</span>
+            <input id="h-pass2" type="password" maxlength="256" autocomplete="new-password" enterkeyhint="go"></label>
+          <label class="terms-ok"><input type="checkbox" id="h-terms"><span>I agree to the <a class="terms-link" href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>. Tikho has zero tolerance for objectionable content and abusive users.</span></label>
+          <div class="hv-actions">
+            <button class="btn primary wide" id="h-create-btn" type="submit">Create</button>
+            <button class="btn wide ghost" id="h-create-back" type="button">Back</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="hv" id="h-lock" hidden>
+        <div class="lock-glyph" aria-hidden="true"><i></i><i></i>
+          <svg class="g-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path class="shackle" d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <svg class="g-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg>
+        </div>
+        <h1>Locked.</h1>
+        <p class="lead" id="h-lock-hard" hidden>You locked Tikho. Enter your passphrase to open it again.</p>
+        <p class="lead" id="h-lock-invite" hidden>You have been invited. Unlock to save the chat, or join once without saving.</p>
+        <form id="h-unlock-form" autocomplete="off" novalidate>
+          <input class="sr-label" type="text" name="username" autocomplete="username" value="CIPHER vault" tabindex="-1" aria-hidden="true" readonly>
+          <label class="field"><span class="label">Passphrase</span>
+            <input id="h-unlock-pass" type="password" maxlength="256" autocomplete="current-password" enterkeyhint="go"></label>
+        </form>
+        <div id="h-forgot-box" class="confirm forgot" hidden>
+          <p class="hint">Without the passphrase, the chats on this device cannot be opened. Nobody can reset it, not even us.</p>
+          <p class="hint">Tip: tap the passphrase field and check the key icon. Your password manager may hold more than one entry for this site.</p>
+          <p class="hint">Or erase this device and start over. If Tikho is unlocked on another of your devices, you then get your chats back with «Link to my other device».</p>
+          <button class="btn danger wide" id="h-forgot-erase" type="button">Erase this device and start over</button>
+        </div>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-bio-btn" type="button" hidden>Unlock with Face ID</button>
+          <button class="btn primary wide" id="h-unlock-btn" type="submit" form="h-unlock-form">Unlock</button>
+          <div class="hv-links">
+            <button class="btn ghost h-quick" type="button">Quick room – nothing saved</button>
+            <button class="btn ghost" id="h-forgot" type="button">Forgot passphrase?</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hv" id="h-busy" hidden>
+        <h1>Already open.</h1>
+        <p class="lead">Tikho is open in another tab or window. Close it there, then try again.</p>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-busy-retry" type="button">Try again</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-offer-bio" hidden>
+        <h1>Unlock with Face ID?</h1>
+        <p class="lead">Unlock with Face ID, Touch ID or your fingerprint instead of typing the passphrase. The passphrase keeps working as a fallback.</p>
+        <p class="hint" id="h-bio-web" hidden>In the browser this uses a passkey. Depending on your device, the device passcode can open it too, and if your passkeys sync, your other devices on that account can as well. The emergency passphrase only works when typed.</p>
+        <div class="offer-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg></div>
+        <div class="hv-actions">
+          <button class="btn primary wide" id="h-offer-yes" type="button">Turn on</button>
+          <button class="btn wide ghost" id="h-offer-no" type="button">Not now</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-list" hidden>
+        <h1 class="large-title"><img src="/brand/mark.svg" class="title-mark" alt="" width="30" height="27">Chats</h1>
+        <p class="hint">Unlocked as <strong id="h-me"></strong>. After 5 minutes in the background, Tikho locks when you return.</p>
+        <button class="btn primary wide" id="h-new" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg><span>New chat</span></button>
+        <div class="list-tools" id="h-tools" hidden>
+          <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="h-search" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search chats"></label>
+          <div class="chips" id="h-chips">
+            <button class="chip on" type="button" data-f="all">All</button>
+            <button class="chip" type="button" data-f="unread">Unread</button>
+            <button class="chip" type="button" data-f="groups">Groups</button>
+          </div>
+        </div>
+        <p class="hint" id="h-nomatch" hidden>No chats match.</p>
+        <div class="empty" id="h-empty">
+          <svg class="empty-art" viewBox="0 0 160 120" aria-hidden="true">
+            <rect class="ea-b1" x="14" y="22" width="86" height="50" rx="16"/><path class="ea-b1" d="M34 70l-6 16 20-14z"/>
+            <rect class="ea-b2" x="62" y="46" width="84" height="50" rx="16"/><path class="ea-b2" d="M126 94l6 16-20-14z"/>
+            <g class="ea-lock"><rect x="92" y="66" width="22" height="17" rx="4"/><path d="M96 66v-5a7 7 0 0 1 14 0v5"/></g>
+            <g class="ea-dots"><circle cx="40" cy="47" r="4"/><circle cx="56" cy="47" r="4"/><circle cx="72" cy="47" r="4"/></g>
+          </svg>
+          <h2>Start your first chat</h2>
+          <p>Show your code to someone, or scan theirs. No phone number, no account.</p>
+          <div class="empty-actions">
+            <button class="btn primary" id="h-empty-show" type="button">Show my code</button>
+            <button class="btn" id="h-empty-scan" type="button">Scan a code</button>
+          </div>
+        </div>
+        <ul class="rooms" id="h-rooms"></ul>
+        <div class="install" id="h-install" hidden>
+          <button class="btn wide" id="h-install-btn" type="button">Install Tikho as an app</button>
+          <p class="hint" id="h-install-help" hidden></p>
+        </div>
+        <button class="btn danger wide ghost-danger" id="h-panic" type="button">Panic: erase from memory and leave</button>
+      </section>
+
+      <section class="hv" id="h-add" hidden>
+        <h1>New chat</h1>
+        <p class="lead">One of you shows a code, the other scans it. The chat then appears on both devices, named after the other person.</p>
+        <div class="add-options">
+          <button class="add-opt" id="h-add-show" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span><strong>Show my code</strong><em>The other person scans it</em></span></button>
+          <button class="add-opt" id="h-add-scan" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg><span><strong>Scan a code</strong><em>Point the camera at the other person's code</em></span></button>
+          <button class="add-opt" id="h-add-named" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span><strong>Group or named chat</strong><em>Pick a name, optional room password</em></span></button>
+        </div>
+        <p class="hint" id="h-add-noscan" hidden>To scan here, open the other person's code with your camera app.</p>
+        <video id="h-add-video" class="scan-video" playsinline muted hidden></video>
+        <div class="hv-actions">
+          <button class="btn wide ghost" id="h-add-cancel" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-name" hidden>
+        <h1 id="h-name-title">New chat</h1>
+        <p class="lead" id="h-name-lead"></p>
+        <form id="h-name-form" autocomplete="off" novalidate>
+          <label class="field"><span class="label">Chat name <em>only you see it</em></span>
+            <input id="h-name-input" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="go" placeholder="e.g. Family"></label>
+          <details class="adv"><summary>Room password (optional)</summary>
+            <label class="field"><span class="label">Room password <em>everyone must enter the same one</em></span>
+              <input id="h-room-pass" class="secret" type="text" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"></label>
+          </details>
+          <button class="btn primary wide" id="h-name-btn" type="submit">Create chat</button>
+          <button class="btn wide ghost" id="h-name-cancel" type="button">Cancel</button>
+        </form>
+      </section>
+
+      <section class="hv" id="h-edit" hidden>
+        <h1>Edit chat</h1>
+        <form id="h-edit-form" autocomplete="off" novalidate>
+          <label class="field"><span class="label">Chat name <em>only you see it</em></span>
+            <input id="h-edit-input" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done"></label>
+          <label class="field"><span class="label">Keep messages <em>on this device, encrypted</em></span>
+            <select id="h-edit-keep">
+              <option value="">Forever</option>
+              <option value="30">1 month</option>
+              <option value="7">1 week</option>
+              <option value="1">1 day</option>
+              <option value="0">Don't keep</option>
+            </select></label>
+          <p class="hint" id="h-edit-keep-hint" hidden>Saved messages of this chat are deleted from this device.</p>
+          <label class="field" id="h-edit-off-row"><span class="label">Waiting for offline contacts</span>
+            <select id="h-edit-off">
+              <option value="30">Standard: texts 30 days, files 7 days</option>
+              <option value="1">Strict: 24 hours, sent and received</option>
+            </select></label>
+          <button class="btn primary wide" type="submit">Save</button>
+          <button class="btn wide ghost" id="h-edit-cancel" type="button">Cancel</button>
+        </form>
+        <button class="btn danger wide" id="h-del-btn" type="button">Delete chat</button>
+        <div id="h-del-confirm" class="confirm" hidden>
+          <p class="hint">Deletes this chat and its keys from this device. The others keep theirs.</p>
+          <button class="btn danger wide" id="h-del-yes" type="button">Delete for good</button>
+        </div>
+      </section>
+
+      <section class="hv" id="h-settings" hidden>
+        <h1>Settings</h1>
+        <div class="profile">
+          <button class="avatar avatar-lg prof-pick" id="h-prof-avatar" type="button" aria-label="Choose profile photo"><span class="avatar-text" id="h-prof-init"></span><span class="prof-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+          <div class="profile-text">
+            <div class="profile-name" id="h-prof-name"></div>
+            <div class="profile-sub">After 5 minutes in the background, Tikho locks when you return.</div>
+            <div class="prof-actions"><button class="linkish" id="h-pic-choose" type="button">Choose photo</button><button class="linkish" id="h-pic-remove" type="button" hidden>Remove photo</button></div>
+          </div>
+        </div>
+        <input type="file" id="h-pic-file" accept="image/*" hidden>
+        <details class="more-info"><summary>Who sees your photo</summary><p class="hint">Your contacts in saved chats, sent end-to-end encrypted like a message. Our server never sees it. Tikho makes it small and removes location and camera data first. Quick rooms never show it.</p></details>
+        <form id="h-nick-form" class="setting-form nick-inline" autocomplete="off" novalidate>
+          <label class="field"><span class="label">Your name <em>for new chats</em></span>
+            <input id="h-set-nick" maxlength="32" spellcheck="false" autocomplete="off" enterkeyhint="done"></label>
+          <button class="btn sr-label" type="submit" tabindex="-1">Save name</button>
+        </form>
+        <h2 class="set-group">Security</h2>
+        <div class="setting" id="h-bio-row">
+<span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4h-1M9.5 16a4 4 0 0 0 5 0"/></svg></span><span class="label" id="h-bio-state">Face ID: off</span>
+          <button class="btn switch" id="h-bio-enable" type="button" role="switch" aria-checked="false"><span class="switch-text">Turn on</span></button>
+          <button class="btn switch on" id="h-bio-disable" type="button" role="switch" aria-checked="true"><span class="switch-text">Turn off</span></button>
+        </div>
+        <div class="setting-form chpass" id="h-chpass">
+          <div class="duress-head">
+            <span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></span><span class="label duress-title">Passphrase</span>
+            <button class="btn" id="h-chpass-open" type="button">Change</button>
+          </div>
+          <form id="h-chpass-form" autocomplete="off" novalidate hidden>
+            <label class="field"><span class="label">Current passphrase</span>
+              <input id="h-chpass-old" name="tikho-confirm-ld" type="password" maxlength="256" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+            <label class="field"><span class="label">New passphrase <em>at least 10 characters</em></span>
+              <input id="h-chpass-1" type="password" maxlength="256" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+            <label class="field"><span class="label">Repeat new passphrase</span>
+              <input id="h-chpass-2" type="password" maxlength="256" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+            <button class="btn primary" id="h-chpass-save" type="submit">Change passphrase</button>
+            <p class="hint">Only this device. Face ID keeps working. Your other linked devices keep their own passphrase.</p>
+          </form>
+        </div>
+        <div class="setting-form duress" id="h-duress">
+          <div class="duress-head">
+<span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg></span><span class="label duress-title">Emergency passphrase</span>
+            <span class="duress-state" id="h-duress-state">Off</span>
+          </div>
+          <details class="more-info"><summary>How it works</summary><p class="hint">If someone forces you to unlock Tikho, type this passphrase instead. Every chat on this device is erased at once, and Tikho opens on its start screen. It only works when typed, not with Face ID. Someone examining the device closely can tell that an emergency passphrase was set and may find traces in the browser storage.</p></details>
+          <form id="h-duress-form" autocomplete="off" novalidate hidden>
+            <label class="field"><span class="label">Emergency passphrase <em>different from your passphrase</em></span>
+              <input id="h-duress-1" type="password" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"></label>
+            <label class="field"><span class="label">Repeat</span>
+              <input id="h-duress-2" type="password" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true"></label>
+            <button class="btn" id="h-duress-save" type="submit">Save emergency passphrase</button>
+          </form>
+          <button class="btn" id="h-duress-set" type="button">Set up</button>
+          <button class="btn" id="h-duress-off" type="button" hidden>Turn off</button>
+        </div>
+        <h2 class="set-group" id="h-push-head">Notifications</h2>
+        <div class="setting push-row" id="h-push-row">
+          <span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></span><span class="label">Notifications</span>
+          <button class="btn switch" id="h-push-enable" type="button" role="switch" aria-checked="false"><span class="switch-text">Turn on</span></button>
+          <button class="btn switch on" id="h-push-disable" type="button" role="switch" aria-checked="true"><span class="switch-text">Turn off</span></button>
+        </div>
+        <details class="more-info"><summary>What the phone shows</summary><p class="hint push-hint" id="h-push-hint">Your phone only shows «New message», never the text, the sender or the chat. Apple or Google deliver the alert and learn when one arrives. The server can tell that your chats belong to one device.</p></details>
+        <h2 class="set-group" id="h-wake-head" hidden>Calls</h2>
+        <div class="setting push-row" id="h-wake-row" hidden>
+          <span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="label">Wake for calls</span>
+          <button class="btn switch" id="h-wake-on" type="button" role="switch" aria-checked="false"><span class="switch-text">Turn on</span></button>
+          <button class="btn switch on" id="h-wake-off" type="button" role="switch" aria-checked="true" hidden><span class="switch-text">Turn off</span></button>
+        </div>
+        <details class="more-info" id="h-wake-info" hidden><summary>What this does</summary><p class="hint">On by default. When Tikho is closed or the iPhone is locked, a call can wake it and ring like a phone call. For this, Tikho gives the server a wake-up address for this iPhone; Apple delivers an empty signal and learns that a call is coming in, not from whom. Off: calls only reach you while Tikho is open, and each chat removes the address from the server the next time it connects.</p></details>
+        <h2 class="set-group">Devices</h2>
+        <div class="devices">
+          <ul class="dev-list" id="h-dev-list"></ul>
+          <button class="btn wide" id="h-link-out-btn" type="button">Link a new device</button>
+          <button class="btn wide ghost" id="h-link-in-btn" type="button">Get my chats from another device</button>
+        </div>
+        <details class="more-info"><summary>How linking works</summary><p class="hint">Each device has its own keys. Your contacts see your devices as one person, like in Signal. Each device keeps its own message history, encrypted. A device that is offline receives what was sent to it from its encrypted server mailbox, for up to 30 days (files 7 days).</p></details>
+        <h2 class="set-group">Help</h2>
+        <button class="setting set-btn" id="h-support-btn" type="button">
+          <span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.8-.9 1.4M12 16v.3"/></svg></span>
+          <span class="label">Contact support<small>Private chat with the Tikho team</small></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <details class="more-info"><summary>How support stays private</summary><p class="hint">Your request is sealed with the support key built into this app (X25519 and ML-KEM-1024). Only the Tikho support desk can open it. The server keeps a sealed envelope that names neither you nor your chat and cannot read it, but it sees when the envelope arrives and from which connection. The chat itself is end-to-end encrypted like every other chat. Other users never see you, and you never see them.</p></details>
+        <a class="setting set-btn" id="h-privacy-link" href="https://tikho.app/datenschutz" target="_blank" rel="noopener">
+          <span class="set-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5.5c0 4.2-2.9 7.6-7 9.5-4.1-1.9-7-5.3-7-9.5V6z"/><path d="M9.5 12h5M9.5 9h5M9.5 15h3"/></svg></span>
+          <span class="label">Privacy policy<small>What the server stores, and what it cannot see</small></span>
+          <span class="chev" aria-hidden="true"></span>
+        </a>
+        <div class="setting-form desk" id="h-desk" hidden>
+          <span class="hint" id="h-desk-state"></span>
+          <button class="btn" id="h-desk-off" type="button">Turn off support desk</button>
+        </div>
+        <h2 class="set-group danger-group">Danger zone</h2>
+        <button class="btn danger wide" id="h-erase" type="button">Erase all chats on this device</button>
+        <div id="h-erase-confirm" class="confirm" hidden>
+          <p class="hint">Deletes the vault with all chats and keys from this device. This cannot be undone.</p>
+          <button class="btn danger wide" id="h-erase-yes" type="button">Erase everything</button>
+        </div>
+        <p class="app-version" id="h-version"></p>
+        <button class="btn wide ghost" id="h-settings-back" type="button">Back</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="frames" class="frames" hidden><div class="frames-empty"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p class="frames-empty-title">Choose a chat</p><p>Pick a chat on the left, or start a new one. Messages are end-to-end encrypted.</p></div></div>
+  <div id="h-ring" class="h-ring" role="alertdialog" aria-labelledby="h-ring-text" hidden>
+    <span id="h-ring-text"></span>
+    <button class="btn primary" id="h-ring-open" type="button">Open</button>
+  </div>
+
+  <!-- Start -->
+  <main id="start" class="start" hidden>
+    <div class="start-card">
+      <div class="brand">
+        <img src="/brand/mark.svg" alt="" class="mark" width="40" height="36">
+        <div>
+          <div class="wordmark">TIKHO</div>
+        </div>
+      </div>
+
+      <h1 id="start-title">Encrypted messaging. No account.</h1>
+      <p class="lead" id="start-lead">End-to-end encrypted in your browser. The server cannot read your messages. In a quick room nothing is stored and closing the tab erases the keys.</p>
+
+      <form id="start-form" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="label">Display name</span>
+          <input id="nick" maxlength="32" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="next">
+        </label>
+        <label class="field">
+          <span class="label">Room password <em>optional, second factor</em></span>
+          <input id="password" class="secret" type="text" maxlength="256" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" enterkeyhint="go">
+        </label>
+        <p class="hint" id="pw-hint">The password is not in the QR code. Everyone must enter the same one. Tell each other in person.</p>
+        <button class="btn primary" id="start-btn" type="submit">Create new room</button>
+        <p class="hint terms-line">By joining you agree to the <a class="terms-link" href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>: zero tolerance for objectionable content and abusive users.</p>
+      </form>
+
+      <ul class="facts">
+        <li><span>X25519 + ML-KEM-1024</span> hybrid, post-quantum</li>
+        <li><span>Double Ratchet</span> new key per message, self-healing</li>
+        <li><span>QR code</span> one-time, one person per code</li>
+        <li><span>No account</span> no phone number, no cookies</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Chat -->
+  <div id="chat" class="chat" hidden>
+    <header class="bar">
+      <button class="btn icon-btn back-btn" id="back-btn" type="button" aria-label="Back to chats" title="Chats" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      </button>
+      <div class="brand small">
+        <img src="/brand/mark.svg" alt="" class="mark" width="22" height="20">
+        <span class="wordmark">TIKHO</span>
+      </div>
+      <span class="avatar chat-avatar" id="room-avatar" aria-hidden="true" hidden><span class="avatar-text" id="room-init"></span></span>
+      <div class="room" id="room-head">
+        <span class="label room-label">Room</span>
+        <code id="room-code"></code>
+        <span id="status" class="status">connecting …</span>
+      </div>
+      <div class="actions">
+        <button class="btn icon-btn" id="call-btn" type="button" aria-label="Encrypted voice call" title="Voice call">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        </button>
+        <button class="btn icon-btn" id="video-btn" type="button" aria-label="Encrypted video call" title="Video call">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17 10.5V7c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1v10c0 .6.4 1 1 1h12c.6 0 1-.4 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        </button>
+        <button class="btn icon-btn more-btn" id="more-btn" type="button" aria-label="More" aria-expanded="false" aria-controls="more-menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+        </button>
+        <div class="more-menu" id="more-menu">
+        <button class="btn peers-btn" id="peers-btn" type="button" aria-expanded="false" aria-controls="peers">
+          <span id="peer-count">1</span><span class="sr-label"> in the room</span><span class="menu-label">Participants and safety codes</span>
+        </button>
+        <button class="btn icon-btn sec-btn" id="sec-btn" type="button" aria-label="Security details" title="Security details">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg><span class="menu-label">Encryption and security details</span>
+        </button>
+        <button class="btn" id="invite-btn" type="button" aria-label="Invite via QR code">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h2v2h-2v-2zm4 0h4v2h-4v-2zm-4 4h2v4h-2v-4zm4 2h4v2h-4v-2zm2-4h2v2h-2v-2z"/></svg>
+          <span class="btn-text">Invite</span><span class="menu-label">Invite with QR code or link</span>
+        </button>
+        <button class="btn block-btn" id="block-btn" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span class="btn-text">Block</span><span class="menu-label">Block</span></button>
+        <button class="btn report-btn" id="report-btn" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="btn-text">Report</span><span class="menu-label">Report</span></button>
+        <button class="btn danger" id="panic-btn" type="button" title="Erase the keys and leave (Esc Esc)"><span class="btn-text">Panic</span><span class="menu-label">Panic: lock and leave</span></button>
+        </div>
+      </div>
+      <div class="more-backdrop" id="more-backdrop"></div>
+    </header>
+
+    <div class="body">
+      <aside class="peers" id="peers">
+        <div class="label">In the room</div>
+        <ul id="peer-list"></ul>
+        <p class="hint">Compare the safety code in person. If it matches, nobody sits between you.</p>
+      </aside>
+
+      <section class="thread">
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="chat-intro" id="chat-intro" aria-hidden="true">
+            <span class="avatar chat-intro-avatar" id="intro-avatar"><span class="avatar-text" id="intro-init"></span></span>
+            <div class="chat-intro-name" id="intro-name"></div>
+            <p class="chat-intro-text"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/></svg><span id="intro-text">End-to-end encrypted. If someone is offline, the server holds only the ciphertext, up to 30 days. Messages can self-destruct after reading.</span></p>
+          </div>
+        </div>
+        <div class="reply-bar" id="reply-bar" hidden>
+          <div class="reply-bar-text"><span class="reply-bar-who" id="reply-who"></span><span class="reply-bar-snip" id="reply-snip"></span></div>
+          <button class="btn icon-btn" id="reply-cancel" type="button" aria-label="Cancel reply"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg></button>
+        </div>
+        <form id="composer" class="composer" autocomplete="off">
+          <button class="btn icon-btn attach-btn" id="attach-btn" type="button" aria-label="Send photo or file" title="Photo or file">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+          </button>
+          <input type="file" id="file-input" hidden>
+          <label class="ttl-wrap" title="Self-destruct">
+            <span class="sr-label">Self-destruct</span>
+            <svg class="ttl-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+            <select id="ttl">
+              <option value="0">Off</option>
+              <option value="30">30 s</option>
+              <option value="300" selected>5 min</option>
+              <option value="3600">1 h</option>
+            </select>
+          </label>
+          <textarea id="text" rows="1" maxlength="8000" placeholder="Message …" spellcheck="false" autocapitalize="sentences" enterkeyhint="send"></textarea>
+          <button class="btn icon-btn mic-btn" id="mic-btn" type="button" aria-label="Record voice message" title="Voice message">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9h-2z"/></svg>
+          </button>
+          <button class="btn primary send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+          </button>
+          <div class="rec-bar" id="rec-bar" hidden>
+            <button class="btn icon-btn rec-cancel" id="rec-cancel" type="button" aria-label="Discard voice message">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9z"/></svg>
+            </button>
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span class="rec-time" id="rec-time" aria-live="off">0:00</span>
+            <span class="rec-hint">Recording</span>
+            <button class="btn primary send" id="rec-send" type="button" aria-label="Send voice message">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <!-- Aktionsblatt für eine Nachricht (lange drücken oder Rechtsklick) -->
+    <div class="msg-backdrop" id="msg-backdrop" hidden></div>
+    <div class="msg-sheet" id="msg-sheet" role="menu" aria-label="Message actions" hidden>
+      <div class="react-row" id="react-row"></div>
+      <button class="sheet-item" id="ms-reply" type="button" role="menuitem">Reply</button>
+      <button class="sheet-item" id="ms-copy" type="button" role="menuitem">Copy</button>
+      <button class="sheet-item danger" id="ms-del-all" type="button" role="menuitem">Delete for everyone</button>
+      <button class="sheet-item danger" id="ms-del-me" type="button" role="menuitem">Delete for me</button>
+      <button class="sheet-item" id="ms-report" type="button" role="menuitem" hidden>Report to Tikho</button>
+    </div>
+    <div class="msg-sheet" id="attach-sheet" role="menu" aria-label="Attach" hidden>
+      <button class="sheet-item" id="at-file" type="button" role="menuitem">Photo or file</button>
+      <button class="sheet-item" id="at-once" type="button" role="menuitem">Photo, view once</button>
+    </div>
+  </div>
+
+  <!-- QR invite -->
+  <div id="qr" class="qr" role="dialog" aria-modal="true" aria-labelledby="qr-title" hidden>
+    <div class="qr-card">
+      <div class="label" id="qr-title">One-time invitation</div>
+      <canvas id="qr-canvas" width="320" height="320" aria-label="QR code containing the room key"></canvas>
+      <p class="qr-text">Scan it in Tikho or with the phone camera. It admits <strong>exactly one</strong> person and expires after 10 minutes.</p>
+      <div class="qr-link">
+        <div class="label">Or send the invitation link</div>
+        <code id="qr-link-text" class="qr-link-text" tabindex="0" aria-label="Invitation link"></code>
+        <div class="qr-link-actions">
+          <button class="btn" id="qr-copy" type="button">Copy link</button>
+          <button class="btn" id="qr-share" type="button" hidden>Share …</button>
+        </div>
+        <p class="qr-link-note">The link carries the 256-bit room key and a 256-bit one-time ticket. Send it only to the person you mean: like the QR code it admits exactly one person and expires after 10 minutes. Compare the safety code afterwards.</p>
+      </div>
+      <p class="qr-timer" id="qr-timer"></p>
+      <button class="btn primary" id="qr-close" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- Sicherheitsanzeige (live) -->
+  <div id="sec" class="sec" role="dialog" aria-modal="true" aria-labelledby="sec-title" hidden>
+    <div class="sec-card">
+      <div class="sec-head">
+        <div>
+          <div class="label" id="sec-title">Security · live</div>
+          <div class="sec-title">Post-quantum end-to-end encryption</div>
+        </div>
+        <button class="btn" id="sec-close" type="button">Close</button>
+      </div>
+      <div id="sec-body" class="sec-body"></div>
+    </div>
+  </div>
+
+  <!-- Verschlüsselter Anruf -->
+  <div id="call" class="call" role="dialog" aria-modal="true" aria-label="Encrypted call" hidden>
+    <div class="call-top">
+      <span class="label">Encrypted call</span>
+      <span id="call-status" class="call-status"></span>
+    </div>
+    <div id="call-grid" class="call-grid"></div>
+    <div class="call-controls">
+      <button class="btn cbtn" id="call-mute" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM18 11a6 6 0 0 1-12 0M12 17v4"/></svg><span class="cb-l">Mute</span></button>
+      <button class="btn cbtn" id="call-cam" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10 6-3.5v11L15 14"/></svg><span class="cb-l">Camera off</span></button>
+      <button class="btn cbtn end" id="call-end" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.2 14.6c-.7-.7-.6-1.8.2-2.4C5.9 10.2 8.9 9 12 9s6.1 1.2 8.6 3.2c.8.6.9 1.7.2 2.4l-1.4 1.4c-.6.6-1.5.6-2.2.2l-1.9-1.2c-.5-.3-.8-.9-.7-1.5l.1-1.2a11 11 0 0 0-5.4 0l.1 1.2c.1.6-.2 1.2-.7 1.5l-1.9 1.2c-.7.4-1.6.4-2.2-.2z"/></svg><span class="cb-l">Hang up</span></button>
+    </div>
+  </div>
+
+  <div id="ring" class="ring" role="alertdialog" aria-labelledby="ring-text" hidden>
+    <div class="ring-av" aria-hidden="true"><i></i><i></i><i></i><span class="avatar" id="ring-avatar"><span class="avatar-text" id="ring-init"></span></span></div>
+    <p id="ring-text" class="ring-text"></p>
+    <p class="ring-sub">End-to-end encrypted call</p>
+    <div class="ring-actions">
+      <button class="btn cbtn end" id="ring-decline" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.2 14.6c-.7-.7-.6-1.8.2-2.4C5.9 10.2 8.9 9 12 9s6.1 1.2 8.6 3.2c.8.6.9 1.7.2 2.4l-1.4 1.4c-.6.6-1.5.6-2.2.2l-1.9-1.2c-.5-.3-.8-.9-.7-1.5l.1-1.2a11 11 0 0 0-5.4 0l.1 1.2c.1.6-.2 1.2-.7 1.5l-1.9 1.2c-.7.4-1.6.4-2.2-.2z"/></svg><span class="cb-l">Decline</span></button>
+      <button class="btn cbtn" id="ring-video" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10 6-3.5v11L15 14"/></svg><span class="cb-l">Video</span></button>
+      <button class="btn cbtn accept" id="ring-audio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="cb-l">Accept</span></button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/vendor/mlkem.js"></script>
+  <script src="/home.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

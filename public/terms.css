@@ -1,0 +1,15 @@
+/* Nutzungsbedingungen: schlichte Leseseite im Tikho-Dunkel */
+@font-face { font-family: Inter; src: url('/fonts/Inter.woff2') format('woff2'); font-display: swap; }
+:root { color-scheme: dark; }
+html { background: #0d0d0d; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: #f4efe6; font: 16px/1.6 Inter, -apple-system, system-ui, sans-serif; }
+.terms { max-width: 680px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 48px); }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; }
+.terms__date { color: #9a958d; margin: 0 0 28px; font-size: 14px; }
+h2 { font-size: 19px; margin: 32px 0 8px; }
+p, li { color: #d9d4cb; }
+ul { padding-left: 20px; }
+li { margin: 4px 0; }
+a { color: #f4efe6; text-underline-offset: 3px; }
+.terms__back { margin-top: 40px; }
+.terms__back a { display: inline-block; padding: 12px 0; min-height: 44px; box-sizing: border-box; }

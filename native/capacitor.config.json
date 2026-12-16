@@ -1,0 +1,21 @@
+{
+  "appId": "app.tikho.ios",
+  "appName": "Tikho",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0d0d0d",
+    "limitsNavigationsToAppBoundDomains": true,
+    "allowsLinkPreview": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "loggingBehavior": "none",
+  "plugins": {
+    "CapacitorHttp": {
+      "disabled": true
+    },
+    "CapacitorCookies": {
+      "disabled": true
+    }
+  }
+}
